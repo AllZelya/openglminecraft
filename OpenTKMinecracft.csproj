@@ -5,6 +5,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <RootNamespace>OpenTKMinecracft</RootNamespace>
+    <Version>1.0.0</Version>
   </PropertyGroup>
 
   <ItemGroup>
@@ -12,7 +14,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Shaders\" />
+    <!-- shaders are loaded at runtime from the output folder -->
+    <None Update="Shaders\**\*" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
