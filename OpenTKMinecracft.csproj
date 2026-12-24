@@ -6,7 +6,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RootNamespace>OpenTKMinecracft</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
+    <!-- the Rust version of the game is a separate Cargo project -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);rust/**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>

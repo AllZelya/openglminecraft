@@ -1,8 +1,8 @@
-# OpenTK Minecraft
+# OpenGL Minecraft
 
-Воксельна гра в стилі Minecraft на C# / .NET 10 та OpenTK 4 (OpenGL 3.3 core).
+Воксельна гра в стилі Minecraft у двох рівноцінних версіях: на **C#** (.NET 10, OpenTK 4) та на **Rust** (winit, glow). Обидві використовують OpenGL 3.3 core, спільні шейдери й однакову генерацію: той самий сід дає той самий світ.
 
-**Версія: 1.0.0** (2026-12-19). Історія змін — у [CHANGELOG.md](CHANGELOG.md).
+**Версія: 1.1.0** (2026-12-22). Історія змін — у [CHANGELOG.md](CHANGELOG.md).
 
 ## Можливості
 
@@ -16,11 +16,24 @@
 
 ## Запуск
 
+Двічі клацни `play.cmd` і вибери версію або запусти потрібну одразу:
+
 ```powershell
-dotnet run
+.\play.cmd rust
 ```
 
-Параметри:
+```powershell
+.\play.cmd csharp
+```
+
+Без лаунчера: `dotnet run` для C#, `cargo run --release` у папці `rust` для Rust.
+
+| Версія | Що треба встановити |
+|---|---|
+| C# | [.NET SDK 10](https://dotnet.microsoft.com/download) |
+| Rust | [Rust](https://rustup.rs) і C++ Build Tools від Visual Studio |
+
+Параметри однакові для обох версій і дописуються в кінці, наприклад `.\play.cmd rust --seed 4242`:
 
 - `--seed <число>` — генерувати той самий світ
 - `--screenshot <файл.png>` — завантажити світ, зберегти знімок згори і вийти
@@ -45,8 +58,23 @@ dotnet run
 
 ## Структура
 
+- `play.cmd`, `play.ps1` — вибір версії
+- `Shaders/` — GLSL-шейдери, спільні для обох версій
+
+C#:
+
 - `Game.cs` — вікно, цикл гри, введення, рендер і UI
 - `World/` — блоки, чанки, генерація, побудова мешів, стрімінг світу
 - `Player/` — камера, фізика гравця, рейкаст
 - `Graphics/` — шейдери, атлас текстур, меші, UI, збереження PNG
-- `Shaders/` — GLSL-шейдери (копіюються у вихідну папку під час збірки)
+
+Rust (`rust/src/`):
+
+- `main.rs` — вікно, введення, цикл гри
+- `game.rs` — правила: ламання, встановлення, хотбар
+- `world.rs`, `chunk.rs`, `terrain.rs`, `noise.rs`, `mesher.rs` — світ, генерація, меші
+- `player.rs`, `raycast.rs` — фізика гравця, рейкаст
+- `renderer.rs`, `gfx.rs`, `atlas.rs` — рендер, UI, текстури
+- `tests.rs` — тести, запуск: `cargo test --release` у папці `rust`
+
+Якщо змінюєш генерацію світу, міняй `World/TerrainGenerator.cs` і `rust/src/terrain.rs` разом, інакше сіди перестануть збігатися.
